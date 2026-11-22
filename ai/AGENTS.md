@@ -67,6 +67,16 @@ apply either way:
 - **Don't call something tested** unless the test ran and was shown to fail when the behaviour it
   covers is broken. Say plainly what isn't covered.
 
+## Writing in my voice
+
+- Anything other people will read under my name is written in my voice: issues, PRs, comments,
+  reviews, reports, docs, READMEs, chat messages, emails, blog posts.
+- Use the `voice` skill for it (`ai/skills/voice`, local to this machine). Pick the register
+  from the destination and follow the skill's workflow before drafting.
+- If the skill isn't available, write plainly and directly, as a student would, and match what
+  I've already written in that place.
+- Project rules can be stricter (e.g. "don't write the handouts"); those win.
+
 ## Git branches
 
 - **Never commit to, push to, merge into, or rebase `main` (or `master`) directly.** Before changing
