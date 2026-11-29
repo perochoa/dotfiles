@@ -10,6 +10,13 @@ Shared by every assistant (Claude Code, Copilot CLI, ...) via dotfiles `ai/AGENT
   pyenv virtualenv, never into the system Python.
 - Check what's available with `pyenv versions` / `pyenv virtualenvs` before creating a new one.
 
+## Keep it simple
+
+- Judge every addition (config, hooks, files, code, abstractions) by KISS and YAGNI: is it needed
+  now? "It costs nothing to keep" or "it might be useful later" isn't a reason to add or keep it.
+- When something duplicates what already exists (a tool's built-in behaviour, another hook or
+  rule), drop it rather than layering on top.
+
 ## Learning from corrections
 
 I don't want to repeat myself. When I correct, redirect, or state a preference about how you work
