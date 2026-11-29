@@ -23,37 +23,51 @@ Work through these steps in order. Ask before anything destructive.
      output, scratch files). Ask before deleting anything.
    - No git: list files modified in this session and any scratch files left behind.
 
-4. **Durable learnings → `CLAUDE.md | .handoff/`.** Add only lasting facts a future session needs: conventions,
-   commands, gotchas, decisions and the reasons for them. Keep it short. No session narrative, no
-   changelog. Remove anything we found to be wrong or outdated. If there's no CLAUDE.md and nothing
-   lasting was learned, skip this step.
-
-5. **Current state → handoff file.** Use the existing handoff file if there is one (`docs/HANDOFF.md`
-   or `HANDOFF.md`), otherwise create `docs/HANDOFF.md`. **Overwrite** it (don't append):
+4. **Handoff → `.handoff/<branch>.md`.** The handoff is local and lives in the project's `.handoff/` folder.
+   - **Name:** the current branch with `/` replaced by `-` (`feat/room-creation` →
+     `.handoff/feat-room-creation.md`). On `main` or with no git, use the doc for the topic we worked
+     on, or name it after the branch the work is headed for.
+   - **Location:** in the main worktree, so it survives removing linked worktrees:
+     `"$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.handoff/"`.
+   - **Keep it local:** unless the repo already tracks `.handoff/`, make sure `/.handoff/` is listed in
+     `$(git rev-parse --git-common-dir)/info/exclude` (add it if missing). Never use `.gitignore`,
+     never `git add -f` it.
+   - **Rewrite it in place**, don't append. Remove anything no longer true. Keep it short, and record
+     facts the code and git history don't already show. No secrets or credentials.
 
    ```markdown
-   # Handoff
+   # <branch>
 
-   _Updated: <YYYY-MM-DD>_
+   ## Goal
 
-   ## Just completed
+   ## Status
+   <!-- done / in progress (with file paths) / next, as checklists; latest /verify verdict and open FAIL / CAN'T VERIFY items -->
 
-   ## In progress / partially done (with file paths)
+   ## Decisions
+   <!-- with the why -->
 
-   ## Requirements status (latest verdict, open FAIL / CAN'T VERIFY items)
+   ## Gotchas
+   <!-- dead ends, surprises, commands that matter -->
 
-   ## Known issues & open questions
+   ## Key files
 
-   ## Decisions made (and why)
-
-   ## Next steps (in order)
+   ## Open questions
    ```
+
+   When the work is merged or abandoned, set `Status` to done or abandoned.
+
+5. **Lasting project facts.** If the project already has a `CLAUDE.md`, add only lasting
+   facts a future session needs there (conventions, commands, gotchas that outlive this branch) and
+   remove anything we found to be wrong. Don't create one for this; branch-specific state goes in
+   the handoff. Don't commit it unless the repo already tracks it.
 
 6. **Other docs.** Update README or other docs if behaviour, usage, or structure changed.
 
 7. **Save the state.**
-   - Git: propose a commit message summarizing the work, and commit once I approve.
+   - Git: propose a commit for the finished work and commit once I approve. Follow the git rules in
+     `~/.claude/CLAUDE.md`. Never on `main`; message `<branch>: <lowercase subject>`; no AI
+     attribution. Never stage `.handoff/` or local AI config. Don't push.
    - No git: suggest a versioned copy or backup of the main deliverable (e.g. `draft-v3`).
 
-8. **Finish** with a 3-line summary and say clearly whether it's safe to `/clear`
+8. **Finish** with a 3-line summary, the handoff path, and say clearly whether it's safe to `/clear`
    (meaning nothing uncommitted or unsaved that matters).
