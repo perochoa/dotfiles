@@ -11,7 +11,8 @@ Gated:
 - `gh api`: only with a `body=` or `title=` field, or `--input`.
 
 Exit 2 blocks the command and tells the assistant what to do. Anything this script can't parse,
-or a missing transcript, is allowed through rather than blocked.
+a missing transcript, or a machine without the voice skill installed is allowed through rather
+than blocked.
 """
 
 from __future__ import annotations
@@ -21,6 +22,8 @@ import re
 import shlex
 import sys
 from pathlib import Path
+
+SKILL = Path.home() / ".claude/skills/voice/SKILL.md"
 
 SEPARATORS = {"&&", "||", ";", "|", "&"}
 ALWAYS = {("issue", "create"), ("issue", "comment"), ("pr", "create"), ("pr", "comment")}
@@ -91,6 +94,8 @@ def main() -> int:
     except ValueError:
         return 0
     if not any(posts_text(tokens) for tokens in parsed):
+        return 0
+    if not SKILL.is_file():
         return 0
     if voice_loaded(payload.get("transcript_path", "")):
         return 0
