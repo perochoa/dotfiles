@@ -12,9 +12,9 @@ Work through these steps in order. Ask before anything destructive.
 
 1. **Health check.** If the project has tests, a build, or a linter, run them and report the
    results honestly. If it's a document project, confirm the main files open/export and note word or
-   page counts against any limits in `requirements.md`.
+   page counts against any limits in `.handoff/requirements.md`.
 
-2. **Requirements status.** If a `requirements.md` exists, read the latest `verification.md` next to it.
+2. **Requirements status.** If `.handoff/requirements.md` exists, read `.handoff/verification.md`.
    Note the verdict and whether files changed after that report (if so, say that `/verify` should be
    re-run). Don't run a full verification here.
 

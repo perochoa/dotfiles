@@ -13,8 +13,11 @@ Source: $ARGUMENTS
 - If nothing was given, look under `docs/` for likely brief files and **ask me which to use**. Don't guess.
 
 ## Rules
-- Write exactly one file: `requirements.md`, in the same folder as the source brief.
-- If `requirements.md` already exists, it may be FROZEN. Show me a summary of what would change and
+- Write exactly one file: `.handoff/requirements.md`, in the main worktree's root (in git:
+  `"$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.handoff/"`). It's local:
+  unless the repo already tracks `.handoff/`, make sure `/.handoff/` is listed in
+  `$(git rev-parse --git-common-dir)/info/exclude` (never `.gitignore`).
+- If `.handoff/requirements.md` already exists, it may be FROZEN. Show me a summary of what would change and
   **ask before overwriting**. Preserve any answers I've already written under Ambiguities.
 - Do not edit the source brief. Do not create or change any implementation, content, or draft files.
 - Only include requirements supported by the source text. Do not invent requirements, best practices,

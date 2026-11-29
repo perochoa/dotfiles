@@ -1,14 +1,15 @@
 ---
 description: Fix only the blocking issues from the latest verification report
-argument-hint: [path to verification.md or its folder] [optional issue IDs, e.g. B1 B3]
+argument-hint: [optional issue IDs, e.g. B1 B3]
 disable-model-invocation: true
 ---
 # Fix blocking issues
 
 Arguments: $ARGUMENTS
 
-1. **Locate the report.** Use the path or folder given, or find `verification.md` next to the
-   project's `requirements.md`. If there isn't one, tell me to run `/verify` first and stop.
+1. **Locate the report.** Use `.handoff/verification.md` in the main worktree's root (in git:
+   `"$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.handoff/"`). If there
+   isn't one, tell me to run `/verify` first and stop.
 
 2. **Pick the scope.** Fix the blocking issues listed (B1, B2…), or only the IDs I gave.
    If the report has no blocking issues, say so and stop.
