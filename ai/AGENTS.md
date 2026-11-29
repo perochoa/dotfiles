@@ -29,8 +29,9 @@ I don't want to repeat myself. When I correct, redirect, or state a preference a
 
 ## AI assistant config
 
-- `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` and `.claude/` are local to me **unless the repository
-  already has them on its remote** (I'm often the only one on a team using these tools).
+- `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, `.claude/` and `.handoff/` (session handoffs,
+  requirements checklists) are local to me **unless the repository already has them on its remote**
+  (I'm often the only one on a team using these tools).
 - When you create one the repo doesn't have (e.g. via `/init`), list it in
   `$(git rev-parse --git-common-dir)/info/exclude` straight away, never in `.gitignore`. Don't
   offer to commit it, and never `git add -f` it.

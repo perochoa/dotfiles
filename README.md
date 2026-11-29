@@ -33,7 +33,18 @@ OS defaults: `./scripts/macos-defaults.sh` or `./scripts/linux-defaults.sh`.
 
 ## AI assistants
 
-`ai/AGENTS.md` is the global instructions file for Claude Code (`~/.claude/CLAUDE.md`) and Copilot CLI. `ai/skills/` is shared by both. Claude-only settings, subagents and hooks live in `ai/claude/`. The repo-root `AGENTS.md` only covers working on this repo.
+`ai/AGENTS.md` is the global instructions file for Claude Code (`~/.claude/CLAUDE.md`) and Copilot CLI. `ai/skills/` is shared by both. Claude-only settings, subagents, hooks and slash commands live in `ai/claude/`.
+
+### Spec-lock workflow
+
+Claude Code slash commands for checking work against a fixed checklist instead of open-ended reviews. They run only when invoked by name. Everything they write goes in the project's local `.handoff/` folder (listed in `.git/info/exclude`, never committed).
+
+| Command                 | What it does                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `/extract-requirements` | turns a brief, outline or rubric into `.handoff/requirements.md`; review it, answer the ambiguities, set `Status: FROZEN` |
+| `/verify`               | runs the read-only `verifier` subagent against the checklist and saves `.handoff/verification.md` |
+| `/fix-blocking`         | fixes only the blocking issues from the report, then asks for a fresh `/verify`           |
+| `/wrap-up`              | before `/clear`: health check, rewrites `.handoff/<branch>.md`, proposes a commit         |
 
 ## Checks
 

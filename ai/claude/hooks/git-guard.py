@@ -6,7 +6,7 @@
 - New branches are named `<type>/<kebab-description>` (or the repo's `git config ai.branchPattern`).
 - No plain force-push (`--force-with-lease` is fine on feature branches).
 - Commit messages: no AI attribution, all lowercase, `<branch>: ` prefix, short subject.
-- AI assistant config (CLAUDE.md, CLAUDE.local.md, AGENTS.md, .claude/) is never added or
+- AI assistant config (CLAUDE.md, CLAUDE.local.md, AGENTS.md, .claude/, .handoff/) is never added or
   committed unless the repo already has that file (on the remote's default branch, or in HEAD when
   there's no remote), or `git config ai.shareAgentConfig true` opts the repo in.
 
@@ -42,7 +42,9 @@ ATTRIBUTION = re.compile(
 HEREDOC = re.compile(r"<<-?\s*['\"]?(\w+)['\"]?[^\n]*\n(.*?)\n\s*\1\b", re.DOTALL)
 SEPARATORS = {"&&", "||", ";", "|", "&"}
 NO_BRANCH_FIX = "create a branch first: git switch -c <type>/<description>"
-AGENT_CONFIG = re.compile(r"(^|/)(CLAUDE(\.local)?\.md|AGENTS\.md)$|(^|/)\.claude(/|$)")
+AGENT_CONFIG = re.compile(
+    r"(^|/)(CLAUDE(\.local)?\.md|AGENTS\.md)$|(^|/)\.claude(/|$)|^\.handoff(/|$)"
+)
 AGENT_CONFIG_FIX = (
     "is local AI assistant config the repo doesn't have yet; keep it out of git by listing it in "
     "$(git rev-parse --git-common-dir)/info/exclude (or `git config ai.shareAgentConfig true` "

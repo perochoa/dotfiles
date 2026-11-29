@@ -90,8 +90,8 @@ link starship/starship.toml .config/starship.toml
 link tmux/tmux.conf .tmux.conf
 
 # AI coding assistants share one set of instructions (ai/AGENTS.md) and skills (ai/skills).
-# Remove dangling links into this repo left behind by skills or agents since deleted.
-for stale in "$HOME"/.claude/skills/* "$HOME"/.claude/agents/*; do
+# Remove dangling links into this repo left behind by skills, agents or commands since deleted.
+for stale in "$HOME"/.claude/skills/* "$HOME"/.claude/agents/* "$HOME"/.claude/commands/*; do
   if [[ -L "$stale" && ! -e "$stale" && "$(readlink "$stale")" == "$ROOT_DIR"/* ]]; then
     echo "Removing stale link ~/${stale#"$HOME"/}"
     run rm "$stale"
@@ -113,6 +113,11 @@ done
 for agent in "$ROOT_DIR"/ai/claude/agents/*.md; do
   name="$(basename "$agent")"
   link "ai/claude/agents/$name" ".claude/agents/$name"
+done
+# Slash commands are Claude-only and run only when invoked by name; ~/.claude/commands may hold others.
+for command in "$ROOT_DIR"/ai/claude/commands/*.md; do
+  name="$(basename "$command")"
+  link "ai/claude/commands/$name" ".claude/commands/$name"
 done
 
 # bin/ scripts go on PATH without their .sh extension
