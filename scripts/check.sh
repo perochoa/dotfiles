@@ -91,6 +91,11 @@ for link in \
   .aws/config \
   .claude/CLAUDE.md \
   .claude/agents/architecture-auditor.md \
+  .claude/agents/verifier.md \
+  .claude/commands/extract-requirements.md \
+  .claude/commands/fix-blocking.md \
+  .claude/commands/verify.md \
+  .claude/commands/wrap-up.md \
   .claude/hooks \
   .claude/settings.json \
   .config/ghostty/config \
